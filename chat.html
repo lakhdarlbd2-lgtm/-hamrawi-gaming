@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090c">
+<title>HG CHAT — HAMRAWI _ GAMING</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090c;--panel:#11141b;--line:#292e39;--text:#f4f5f1;--muted:#9298a5;--lime:#c8ff39}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 0,#1b2410 0,transparent 28%),var(--bg);color:var(--text);font-family:Cairo,sans-serif}button,input{font:inherit}.shell{width:min(900px,94%);margin:auto}.top{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;color:var(--text);text-decoration:none;font:800 13px Inter;letter-spacing:1px}.mark{width:38px;height:38px;border:1px solid #5b626e;display:grid;place-items:center;font:800 16px Cairo;letter-spacing:-3px}.mark b{color:var(--lime)}.btn{border:1px solid var(--line);background:#171b24;color:var(--text);padding:9px 14px;cursor:pointer;font-size:12px}.btn.primary{background:var(--lime);color:#111;border-color:var(--lime);font-weight:800}.btn:disabled{opacity:.5;cursor:not-allowed}.panel{background:linear-gradient(145deg,#141820,#0f1218);border:1px solid var(--line);padding:22px;margin:26px 0}.hidden{display:none!important}.muted{color:var(--muted);font-size:12px;line-height:1.9}.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-size:11px;color:#bfc3cc}.field input{background:#090c11;border:1px solid var(--line);padding:12px;color:var(--text);outline:none;direction:ltr}.field input:focus{border-color:var(--lime)}.notice{padding:11px 13px;border:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.8;margin:12px 0}.notice.error{border-color:#743b3b;color:#ffaaaa}.chat{height:min(68vh,680px);min-height:390px;display:flex;flex-direction:column;padding:0;overflow:hidden}.chat-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.chat-head h1{font-size:18px;margin:0}.online{font-size:10px;color:var(--lime)}.messages{padding:18px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:12px}.msg{max-width:82%;align-self:flex-start;background:#1a1f29;border:1px solid #2b303b;padding:10px 13px}.msg.mine{align-self:flex-end;background:#1b2410;border-color:#394923}.msg-meta{display:flex;gap:12px;align-items:center;justify-content:space-between;color:var(--lime);font-size:10px;margin-bottom:5px}.msg-time{color:#858b96;font:10px Inter}.msg-body{font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.composer{border-top:1px solid var(--line);padding:13px;display:flex;gap:9px}.composer input{min-width:0;flex:1;background:#090c11;border:1px solid var(--line);padding:12px;color:var(--text);outline:none}.composer input:focus{border-color:var(--lime)}.empty{text-align:center;color:var(--muted);font-size:12px;padding:35px 10px}.footer{text-align:center;color:#737986;font:10px Inter;padding:25px}
+@media(max-width:560px){.top{height:66px}.brand{font-size:10px}.chat{height:72vh;min-height:360px}.panel{padding:16px}.msg{max-width:92%}.chat-head h1{font-size:15px}}
+</style>
+</head>
+<body>
+<header class="top shell"><a class="brand" href="/"><span class="mark">H<b>G</b></span><span>HAMRAWI _ GAMING<br><small style="color:#9298a5;font:9px Inter;letter-spacing:2px">BEYOND THE ORDINARY</small></span></a><button class="btn hidden" id="logout">تسجيل الخروج</button></header>
+<main class="shell">
+<section class="panel" id="loginPanel"><h2>HG CHAT</h2><p class="muted">مساحة المحادثة الخاصة بأعضاء HAMRAWI _ GAMING. سجّل الدخول بحسابك المعتمد.</p><form id="loginForm"><div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required></div><button class="btn primary" type="submit" id="loginBtn">دخول الدردشة</button></form><div id="loginMsg" class="notice">الدخول متاح للحسابات التي لديها ملف عضو في قاعدة البيانات.</div></section>
+<section class="panel chat hidden" id="chatPanel"><div class="chat-head"><div><h1>HG CHAT <span style="color:var(--lime)">.</span></h1><div class="muted" id="welcome"></div></div><span class="online">PRIVATE COMMUNITY</span></div><div class="messages" id="messages"><div class="empty">جارٍ تحميل الرسائل…</div></div><form class="composer" id="sendForm"><input id="messageInput" maxlength="2000" placeholder="اكتب رسالتك هنا…" autocomplete="off" required><button class="btn primary" id="sendBtn" type="submit">إرسال</button></form></section>
+<div class="footer">HAMRAWI _ GAMING · HG CHAT</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://jcsvzezgzlocezhigtiy.supabase.co';
+const SUPABASE_KEY='sb_publishable_p6mYZ30t-CPRunEHCcy0dA_PGiPE7kz';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let currentUser=null,currentProfile=null,channel=null,lastIds='';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showLogin(message,type=''){ $('loginPanel').classList.remove('hidden');$('chatPanel').classList.add('hidden');$('logout').classList.add('hidden');if(message){$('loginMsg').textContent=message;$('loginMsg').className='notice '+type;} }
+async function enter(user){
+ const {data:profile,error}=await db.from('profiles').select('id,display_name,role').eq('id',user.id).maybeSingle();
+ if(error||!profile){await db.auth.signOut();showLogin('هذا الحساب لا يملك عضوية مسجلة في HAMRAWI _ GAMING. تواصل مع مالك المنصة.','error');return;}
+ currentUser=user;currentProfile=profile;$('loginPanel').classList.add('hidden');$('chatPanel').classList.remove('hidden');$('logout').classList.remove('hidden');$('welcome').textContent='مرحباً، '+(profile.display_name||user.email);
+ await loadMessages();subscribe();setInterval(loadMessages,5000);
+}
+async function loadMessages(){
+ if(!currentUser)return;
+ const {data,error}=await db.from('chat_messages').select('id,user_id,body,created_at').order('created_at',{ascending:true}).limit(100);
+ if(error){$('messages').innerHTML='<div class="empty">تعذر تحميل الرسائل: '+esc(error.message)+'</div>';return;}
+ const rows=data||[];const signature=rows.map(x=>x.id).join(',');
+ if(signature===lastIds&&$('messages').children.length)return;lastIds=signature;
+ const ids=[...new Set(rows.map(x=>x.user_id))];let names={};
+ if(ids.length){const result=await db.from('profiles').select('id,display_name').in('id',ids);if(!result.error)(result.data||[]).forEach(p=>names[p.id]=p.display_name||'عضو');}
+ if(!rows.length){$('messages').innerHTML='<div class="empty">لا توجد رسائل بعد. ابدأ المحادثة الأولى.</div>';return;}
+ $('messages').innerHTML=rows.map(m=>'<article class="msg '+(m.user_id===currentUser.id?'mine':'')+'"><div class="msg-meta"><span>'+esc(m.user_id===currentUser.id?(currentProfile.display_name||'أنت'):(names[m.user_id]||'عضو'))+'</span><time class="msg-time">'+new Date(m.created_at).toLocaleString('ar-DZ',{dateStyle:'short',timeStyle:'short'})+'</time></div><div class="msg-body">'+esc(m.body)+'</div></article>').join('');
+ $('messages').scrollTop=$('messages').scrollHeight;
+}
+function subscribe(){try{channel=db.channel('hg-chat-room').on('postgres_changes',{event:'*',schema:'public',table:'chat_messages'},()=>loadMessages()).subscribe();}catch(e){console.warn('Realtime subscription unavailable; polling remains active.',e);}}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginBtn').disabled=true;$('loginMsg').textContent='جارٍ تسجيل الدخول…';const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('loginBtn').disabled=false;if(error){$('loginMsg').textContent='تعذر تسجيل الدخول: '+error.message;$('loginMsg').className='notice error';return;}await enter(data.user);});
+$('sendForm').addEventListener('submit',async e=>{e.preventDefault();const body=$('messageInput').value.trim();if(!body||!currentUser)return;$('sendBtn').disabled=true;const {error}=await db.from('chat_messages').insert({user_id:currentUser.id,body});$('sendBtn').disabled=false;if(error){alert('تعذر إرسال الرسالة: '+error.message);return;}$('messageInput').value='';await loadMessages();});
+$('logout').addEventListener('click',async()=>{if(channel)await db.removeChannel(channel);await db.auth.signOut();currentUser=null;currentProfile=null;showLogin('تم تسجيل الخروج.');});
+db.auth.getSession().then(({data})=>{if(data.session)enter(data.session.user);});
+</script>
+</body></html>
