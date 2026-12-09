@@ -167,7 +167,7 @@ document.getElementById("langToggle").addEventListener("click", () => setLang(la
 document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("nav").classList.toggle("open"));
 document.querySelectorAll(".nav a").forEach(a => a.addEventListener("click", () => document.getElementById("nav").classList.remove("open")));
 const HG_SUPABASE_URL = "https://jcsvzezgzlocezhigtiy.supabase.co";
-const HG_SUPABASE_PUBLIC_KEY = "ADD_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const HG_SUPABASE_PUBLIC_KEY = "sb_publishable_p6mYZ30t-CPRunEHCcy0dA_PGiPE7kz";
 const hgSupabase = window.supabase?.createClient && HG_SUPABASE_PUBLIC_KEY !== "ADD_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
   ? window.supabase.createClient(HG_SUPABASE_URL, HG_SUPABASE_PUBLIC_KEY) : null;
 document.getElementById("joinForm").addEventListener("submit", async event => {
