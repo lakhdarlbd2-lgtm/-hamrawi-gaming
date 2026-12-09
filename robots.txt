@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /chat.html
+
+Sitemap: https://hamrawi-gaming-tuz5.vercel.app/sitemap.xml
