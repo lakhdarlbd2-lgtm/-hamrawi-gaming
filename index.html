@@ -98,10 +98,11 @@ body[dir="ltr"] .eyebrow,body[dir="ltr"] .scroll-note{flex-direction:row}body[di
         <div class="join-left"><div class="eyebrow"><i></i><span data-i18n="openDoor">الباب مفتوح</span></div><h2 data-i18n="joinTitle">مكانك<br>قد يكون <em>هنا.</em></h2><p data-i18n="joinText">هل لديك شغف بالألعاب أو التصميم أو البرمجة أو صناعة المحتوى؟ أرسل طلب انضمامك وسنتعرّف عليك.</p></div>
         <form class="join-form" id="joinForm">
           <label><span data-i18n="yourName">اسمك أو لقبك</span><input name="name" required maxlength="50" placeholder="..." autocomplete="nickname"></label>
+          <label><span data-i18n="yourEmail">بريدك الإلكتروني</span><input name="email" type="email" required maxlength="254" placeholder="name@example.com" autocomplete="email" dir="ltr"></label>
           <label><span data-i18n="yourRole">مجال اهتمامك</span><select name="role" required><option value="" data-i18n="chooseRole">اختر المجال</option><option>Gaming</option><option>Design</option><option>Development</option><option>Content</option><option>Community</option><option>Other</option></select></label>
           <label><span data-i18n="whyJoin">لماذا تريد الانضمام؟</span><textarea name="message" rows="3" maxlength="500" required placeholder="..."></textarea></label>
           <button class="btn btn-primary submit-btn" type="submit"><span data-i18n="sendRequest">إرسال طلب الانضمام</span><b>↗</b></button>
-          <p class="form-note" id="formNote" data-i18n="formNote">هذه نسخة أولية؛ الطلب يُحفظ على هذا الجهاز فقط إلى حين ربط نظام العضويات.</p>
+          <p class="form-note" id="formNote" data-i18n="formNote">أرسل طلبك إلى إدارة HAMRAWI _ GAMING.</p>
         </form>
       </div>
     </section>
@@ -128,9 +129,9 @@ const translations = {
     manifestoText:"HAMRAWI _ GAMING منصة تنطلق من الشغف بصناعة الألعاب والمشاريع الرقمية. نؤمن أن العمل الجماعي يحوّل الفكرة الصغيرة إلى تجربة تستحق أن تُرى.",
     openDoor:"الباب مفتوح",joinTitle:"مكانك<br>قد يكون <em>هنا.</em>",
     joinText:"هل لديك شغف بالألعاب أو التصميم أو البرمجة أو صناعة المحتوى؟ أرسل طلب انضمامك وسنتعرّف عليك.",
-    yourName:"اسمك أو لقبك",yourRole:"مجال اهتمامك",chooseRole:"اختر المجال",whyJoin:"لماذا تريد الانضمام؟",
-    sendRequest:"إرسال طلب الانضمام",formNote:"هذه نسخة أولية؛ الطلب يُحفظ على هذا الجهاز فقط إلى حين ربط نظام العضويات.",
-    saved:"تم حفظ الطلب على هذا الجهاز في هذه النسخة التجريبية. لم يُرسل إلى إدارة الموقع بعد."
+    yourName:"اسمك أو لقبك",yourEmail:"بريدك الإلكتروني",yourRole:"مجال اهتمامك",chooseRole:"اختر المجال",whyJoin:"لماذا تريد الانضمام؟",
+    sendRequest:"إرسال طلب الانضمام",formNote:"أرسل طلبك إلى إدارة HAMRAWI _ GAMING.",
+    saved:"تم إرسال طلبك بنجاح.",sendError:"تعذر إرسال الطلب. تحقق من اتصالك وحاول مجدداً."
   },
   en: {
     navHome:"Home",navProjects:"Projects",navAbout:"About",navJoin:"Join",
@@ -145,9 +146,9 @@ const translations = {
     manifestoText:"HAMRAWI _ GAMING is a platform driven by a passion for game creation and digital projects. We believe teamwork can turn a small idea into an experience worth seeing.",
     openDoor:"THE DOOR IS OPEN",joinTitle:"Your place<br>could be <em>here.</em>",
     joinText:"Passionate about gaming, design, development, or content creation? Send a join request and tell us about yourself.",
-    yourName:"Name or nickname",yourRole:"Area of interest",chooseRole:"Choose an area",whyJoin:"Why would you like to join?",
-    sendRequest:"Submit join request",formNote:"Early preview: requests are stored on this device only until a membership system is connected.",
-    saved:"Saved on this device in this preview. It has not been sent to the site administrators."
+    yourName:"Name or nickname",yourEmail:"Email address",yourRole:"Area of interest",chooseRole:"Choose an area",whyJoin:"Why would you like to join?",
+    sendRequest:"Submit join request",formNote:"Send your request to the HAMRAWI _ GAMING team.",
+    saved:"Your request was sent successfully.",sendError:"Could not submit your request. Check your connection and try again."
   }
 };
 let lang = "ar";
@@ -165,18 +166,39 @@ const setLang = next => {
 document.getElementById("langToggle").addEventListener("click", () => setLang(lang === "ar" ? "en" : "ar"));
 document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("nav").classList.toggle("open"));
 document.querySelectorAll(".nav a").forEach(a => a.addEventListener("click", () => document.getElementById("nav").classList.remove("open")));
-document.getElementById("joinForm").addEventListener("submit", event => {
+const HG_SUPABASE_URL = "https://jcsvzezgzlocezhigtiy.supabase.co";
+const HG_SUPABASE_PUBLIC_KEY = "ADD_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const hgSupabase = window.supabase?.createClient && HG_SUPABASE_PUBLIC_KEY !== "ADD_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+  ? window.supabase.createClient(HG_SUPABASE_URL, HG_SUPABASE_PUBLIC_KEY) : null;
+document.getElementById("joinForm").addEventListener("submit", async event => {
   event.preventDefault();
-  const form = new FormData(event.currentTarget);
-  const request = {name:form.get("name"),role:form.get("role"),message:form.get("message"),createdAt:new Date().toISOString()};
+  const formEl = event.currentTarget;
+  const button = formEl.querySelector('button[type="submit"]');
+  const note = document.getElementById("formNote");
+  if (!hgSupabase) {
+    note.textContent = lang === "ar" ? "إعداد الاتصال بقاعدة البيانات لم يكتمل بعد." : "Database connection setup is not complete yet.";
+    return;
+  }
+  const form = new FormData(formEl);
+  const payload = {
+    name: String(form.get("name") || "").trim(),
+    email: String(form.get("email") || "").trim(),
+    message: "Interest: " + String(form.get("role") || "") + "\n" + String(form.get("message") || "").trim(),
+    status: "pending"
+  };
+  button.disabled = true;
+  button.querySelector("span").textContent = lang === "ar" ? "جارٍ الإرسال…" : "Sending…";
   try {
-    const requests = JSON.parse(localStorage.getItem("hg_join_requests") || "[]");
-    requests.push(request);
-    localStorage.setItem("hg_join_requests", JSON.stringify(requests));
-    document.getElementById("formNote").textContent = translations[lang].saved;
-    event.currentTarget.reset();
-  } catch {
-    document.getElementById("formNote").textContent = "Could not save this request in this browser.";
+    const { error } = await hgSupabase.from("join_requests").insert(payload);
+    if (error) throw error;
+    note.textContent = translations[lang].saved;
+    formEl.reset();
+  } catch (error) {
+    console.error("Join request submission failed:", error);
+    note.textContent = translations[lang].sendError + (error?.code ? " (" + error.code + ")" : "");
+  } finally {
+    button.disabled = false;
+    button.querySelector("span").textContent = translations[lang].sendRequest;
   }
 });
 
