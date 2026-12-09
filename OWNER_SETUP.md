@@ -25,9 +25,9 @@ where role = 'owner';
 Check that exactly your account is shown as owner. Do not promote another account unless you intend to grant it full owner privileges.
 
 ## 3. Open the dashboard
-Visit `https://hamrawi-gaming-g27ikrh8o-tuz5.vercel.app/admin.html`.
+Visit `https://hamrawi-gaming-tuz5.vercel.app/admin.html`.
 
-Enter:
+Open the dashboard and enter:
 - Project URL: `https://jcsvzezgzlocezhigtiy.supabase.co`
 - The project's public **publishable** key (or legacy public anon key) from Supabase → Project Settings → API Keys.
 
@@ -40,4 +40,4 @@ Then sign in with the Supabase account you promoted to owner.
 - View, accept, reject, or return join requests to pending.
 - Create, edit, publish, unpublish (draft), and delete projects.
 
-The public join form on the homepage is still a local-preview form at this stage; it has not yet been connected to the `join_requests` database table. Member chat and member-role management are not included in this first dashboard release.
+The public join form on the homepage is still a local-preview form and is not yet connected to `join_requests`. Member chat and member-role management are not included yet. Do not treat these features as live until their database policies and end-to-end tests are completed.
